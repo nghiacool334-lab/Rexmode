@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>RexMode - Key System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0f;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(76, 175, 80, 0.05) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 80%, rgba(0, 255, 100, 0.04) 0%, transparent 50%);
+            animation: bgPulse 8s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes bgPulse {
+            0% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+            100% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: rgba(22, 22, 31, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            border: 1px solid rgba(76, 175, 80, 0.15);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(76, 175, 80, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), transparent, rgba(76, 175, 80, 0.1));
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* ===== LOGO ===== */
+        .logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo .icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 8px;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .logo h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4caf50, #81c784, #2e7d32);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease-in-out infinite;
+            letter-spacing: 2px;
+            text-shadow: 0 0 40px rgba(76, 175, 80, 0.2);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .logo span {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* ===== INFO BOX ===== */
+        .info-box {
+            background: rgba(10, 10, 18, 0.6);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(76, 175, 80, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .info-box .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        .info-box .value {
+            font-family: 'Orbitron', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4caf50;
+            word-break: break-all;
+            text-shadow: 0 0 20px rgba(76, 175, 80, 0.15);
+        }
+
+        .info-box .value.hwid {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== KEY BOX ===== */
+        .key-box {
+            background: rgba(10, 10, 18, 0.8);
+            border-radius: 14px;
+            padding: 24px 18px;
+            text-align: center;
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .key-box::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(76, 175, 80, 0.03) 0%, transparent 70%);
+            animation: keyGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes keyGlow {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .key-box .key-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.25);
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .key-box .key-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            color: #4caf50;
+            word-break: break-all;
+            letter-spacing: 1px;
+            text-shadow: 0 0 30px rgba(76, 175, 80, 0.2);
+            position: relative;
+            z-index: 1;
+            margin-top: 4px;
+        }
+
+        .key-box .key-value.empty {
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 14px;
+            font-weight: 400;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0;
+            text-shadow: none;
+        }
+
+        /* ===== BUTTON ===== */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px 0;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            text-decoration: none;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2e7d32, #4caf50, #66bb6a);
+            background-size: 200% 200%;
+            color: #fff;
+            box-shadow: 0 4px 24px rgba(76, 175, 80, 0.25);
+            animation: btnGradient 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes btnGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 8px 40px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: btnShine 4s ease-in-out infinite;
+        }
+
+        @keyframes btnShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* ===== TIMER ===== */
+        .timer {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.25);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .timer strong {
+            color: #4caf50;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(76, 175, 80, 0.15);
+        }
+
+        /* ===== STATUS ===== */
+        .status {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 13px;
+            min-height: 24px;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .status.success {
+            color: #4caf50;
+            text-shadow: 0 0 20px rgba(76, 175, 80, 0.2);
+        }
+
+        .status.error {
+            color: #ef5350;
+            text-shadow: 0 0 20px rgba(239, 83, 80, 0.2);
+        }
+
+        /* ===== SHORT LINK ===== */
+        .short-link-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: rgba(10, 10, 18, 0.6);
+            border-radius: 12px;
+            border: 1px solid rgba(76, 175, 80, 0.08);
+            text-align: center;
+        }
+
+        .short-link-box .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+
+        .short-link-box .link {
+            font-size: 13px;
+            color: #4caf50;
+            word-break: break-all;
+            margin-top: 4px;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 20px rgba(76, 175, 80, 0.1);
+        }
+
+        .short-link-box .btn-copy {
+            margin-top: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.4);
+            padding: 6px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .short-link-box .btn-copy:hover {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4caf50;
+            border-color: rgba(76, 175, 80, 0.2);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.12);
+            letter-spacing: 1px;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: #4caf50;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.2);
+            margin-left: 6px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.active {
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.15);
+        }
+
+        /* ===== UTILITY ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            .card {
+                padding: 28px 20px;
+            }
+            .logo h1 {
+                font-size: 22px;
+            }
+            .key-box .key-value {
+                font-size: 15px;
+            }
+            .info-box .value {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <!-- Logo -->
+        <div class="logo">
+            <span class="icon">⚡</span>
+            <h1>REXMODE</h1>
+            <span>Key System v2.0</span>
+        </div>
+
+        <!-- Info -->
+        <div class="info-box">
+            <div>
+                <div class="label">🖥️ HWID</div>
+                <div class="value hwid" id="hwidDisplay">Đang tải...</div>
+            </div>
+            <div style="text-align:right;">
+                <div class="label">📦 Key còn lại</div>
+                <div class="value" id="remainDisplay">0</div>
+            </div>
+        </div>
+
+        <!-- Key Display -->
+        <div class="key-box">
+            <div class="key-label">🔑 ACTIVE KEY</div>
+            <div class="key-value empty" id="keyDisplay">Chưa có key</div>
+        </div>
+
+        <!-- Short Link -->
+        <div id="shortLinkBox" class="short-link-box hidden">
+            <div class="label">🔗 SHORT LINK</div>
+            <div class="link" id="shortLinkDisplay"></div>
+            <button class="btn-copy" onclick="copyShortLink()">📋 Copy</button>
+        </div>
+
+        <!-- Get Key Button -->
+        <button class="btn btn-primary" id="getKeyBtn" onclick="getKey()">🚀 Get Key</button>
+
+        <!-- Timer -->
+        <div class="timer" id="timerDisplay">⏳ Next: <strong id="cooldownDisplay">Ready</strong></div>
+
+        <!-- Status -->
+        <div class="status" id="statusDisplay">💡 Press "Get Key" to generate</div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <a onclick="showToken()">🔗 Token</a>
+            <span class="badge" id="tokenBadge">No token</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const CONFIG = {
+        KEY_LIFETIME: 24,
+        MAX_KEYS_PER_DAY: 2,
+        COOLDOWN_HOURS: 24,
+        KEY_PREFIX: "RexMode-",
+        LINK4M_API: "680628ce7e4cf668d66b3c2c",
+        LINK4M_URL: "https://link4m.co/api-shorten/v2/",
+    };
+
+    const STORAGE_KEY = 'rexmode_data';
+
+    function getData() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch { return {}; }
+    }
+
+    function saveData(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getHWID() {
+        const ua = navigator.userAgent || '';
+        const lang = navigator.language || '';
+        const platform = navigator.platform || '';
+        const screenRes = `${window.screen.width}x${window.screen.height}`;
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const raw = `${ua}||${lang}||${platform}||${screenRes}||${timezone}`;
+        let hash = 0;
+        for (let i = 0; i < raw.length; i++) {
+            hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+            hash = hash & hash;
+        }
+        return 'HWID-' + Math.abs(hash).toString(36).toUpperCase();
+    }
+
+    function generateKey() {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let result = CONFIG.KEY_PREFIX;
+        for (let i = 0; i < 16; i++) {
+            result += chars[Math.floor(Math.random() * chars.length)];
+        }
+        result += '-' + Date.now().toString(36).toUpperCase().slice(-4);
+        return result;
+    }
+
+    function generateToken() {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let token = '';
+        for (let i = 0; i < 24; i++) {
+            token += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return token;
+    }
+
+    async function shortenLink(longUrl) {
+        try {
+            const response = await fetch(`${CONFIG.LINK4M_URL}?api=${CONFIG.LINK4M_API}&url=${encodeURIComponent(longUrl)}`);
+            const data = await response.json();
+            if (data.status === "success" && data.shortenedUrl) {
+                return data.shortenedUrl;
+            }
+            return longUrl;
+        } catch {
+            return longUrl;
+        }
+    }
+
+    async function getKey() {
+        const btn = document.getElementById('getKeyBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Processing...';
+
+        const hwid = getHWID();
+        const data = getData();
+        const now = Date.now();
+
+        if (data.lastKeyTime) {
+            const elapsed = (now - data.lastKeyTime) / (1000 * 60 * 60);
+            if (elapsed < CONFIG.COOLDOWN_HOURS && data.key) {
+                const remaining = Math.ceil(CONFIG.COOLDOWN_HOURS - elapsed);
+                showStatus(`⏳ Wait ${remaining}h to get new key.`, 'error');
+                btn.disabled = false;
+                btn.textContent = '🚀 Get Key';
+                updateUI();
+                return;
+            }
+        }
+
+        const today = new Date().toDateString();
+        if (data.date !== today) {
+            data.date = today;
+            data.dailyCount = 0;
+        }
+
+        if (data.dailyCount >= CONFIG.MAX_KEYS_PER_DAY) {
+            showStatus(`❌ Max ${CONFIG.MAX_KEYS_PER_DAY} keys per day.`, 'error');
+            btn.disabled = false;
+            btn.textContent = '🚀 Get Key';
+            return;
+        }
+
+        const newKey = generateKey();
+        const token = generateToken();
+        const expiresAt = now + (CONFIG.KEY_LIFETIME * 60 * 60 * 1000);
+
+        data.key = newKey;
+        data.token = token;
+        data.expiresAt = expiresAt;
+        data.lastKeyTime = now;
+        data.hwid = hwid;
+        data.dailyCount = (data.dailyCount || 0) + 1;
+        data.date = today;
+
+        const fullUrl = window.location.href.split('?')[0] + '?token=' + token;
+        const shortUrl = await shortenLink(fullUrl);
+        data.shortLink = shortUrl;
+
+        saveData(data);
+
+        document.getElementById('keyDisplay').textContent = newKey;
+        document.getElementById('keyDisplay').className = 'key-value';
+        document.getElementById('shortLinkDisplay').textContent = shortUrl;
+        document.getElementById('shortLinkBox').classList.remove('hidden');
+        document.getElementById('remainDisplay').textContent = CONFIG.MAX_KEYS_PER_DAY - data.dailyCount;
+
+        showStatus(`✅ Key generated! Token link: ${shortUrl}`, 'success');
+        navigator.clipboard?.writeText(newKey).catch(() => {});
+
+        btn.disabled = false;
+        btn.textContent = '🚀 Get Key';
+        updateUI();
+    }
+
+    function showToken() {
+        const data = getData();
+        if (data.token) {
+            alert(`🔑 Your Token:\n\n${data.token}\n\n📌 Link: ${window.location.href.split('?')[0]}?token=${data.token}`);
+        } else {
+            alert('No token found. Get a key first!');
+        }
+    }
+
+    function copyShortLink() {
+        const link = document.getElementById('shortLinkDisplay').textContent;
+        if (link) {
+            navigator.clipboard?.writeText(link).catch(() => {});
+            showStatus('✅ Link copied!', 'success');
+        }
+    }
+
+    function updateUI() {
+        const data = getData();
+        const hwid = getHWID();
+        const now = Date.now();
+
+        document.getElem
